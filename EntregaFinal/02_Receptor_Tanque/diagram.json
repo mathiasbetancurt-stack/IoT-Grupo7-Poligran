@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "author": "Grupo 7 · IoT Poligran · Entrega final",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "left": 0,
+      "top": 15,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_bomba",
+      "left": 140,
+      "top": 60,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_bomba",
+      "left": 240,
+      "top": 35,
+      "attrs": {
+        "color": "blue",
+        "label": "Bomba"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_alarma",
+      "left": 140,
+      "top": 140,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_alarma",
+      "left": 240,
+      "top": 115,
+      "attrs": {
+        "color": "red",
+        "label": "Alarma"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:26",
+      "r_bomba:1",
+      "blue",
+      []
+    ],
+    [
+      "r_bomba:2",
+      "led_bomba:A",
+      "green",
+      []
+    ],
+    [
+      "led_bomba:C",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "esp:27",
+      "r_alarma:1",
+      "orange",
+      []
+    ],
+    [
+      "r_alarma:2",
+      "led_alarma:A",
+      "green",
+      []
+    ],
+    [
+      "led_alarma:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ]
+}

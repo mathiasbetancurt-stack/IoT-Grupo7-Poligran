@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "author": "Grupo 7 · IoT Poligran · Entrega final",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "left": 0,
+      "top": 15,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-slide-potentiometer",
+      "id": "nivel",
+      "left": 160,
+      "top": -90,
+      "attrs": {
+        "travelLength": "30",
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_verde",
+      "left": 140,
+      "top": 120,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_verde",
+      "left": 240,
+      "top": 95,
+      "attrs": {
+        "color": "green",
+        "label": "ACK"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "nivel:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "nivel:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "nivel:SIG",
+      "esp:34",
+      "orange",
+      []
+    ],
+    [
+      "esp:25",
+      "r_verde:1",
+      "blue",
+      []
+    ],
+    [
+      "r_verde:2",
+      "led_verde:A",
+      "green",
+      []
+    ],
+    [
+      "led_verde:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ]
+}
